@@ -47,8 +47,10 @@ class MainGui:
                  text_color="white"
                  ).place(relx=0.90, rely=0.95, anchor="center")
 
+
     def get_frame(self):
         return self.frame
+
 
     def chrono_click(self):
         self.vm.hide_all()

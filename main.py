@@ -26,7 +26,7 @@ class Main:
         main_gui = MainGui(app, vm)
         vm.register_frame("main_gui", main_gui)
 
-        error_gui = ErrorGui(app, on_back=lambda: vm.show("main_gui"))
+        error_gui = ErrorGui(app)
         vm.register_frame("error", error_gui)
 
         # Lancer l'application

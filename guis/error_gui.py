@@ -1,10 +1,9 @@
-from customtkinter import CTkFrame, CTkLabel, CTkButton
+from customtkinter import CTkFrame, CTkLabel
 
 
 class ErrorGui:
-    def __init__(self, parent, on_back=None):
+    def __init__(self, parent):
         self.frame = CTkFrame(parent)
-        self.on_back = on_back
 
         CTkLabel(
             self.frame,
@@ -23,19 +22,10 @@ class ErrorGui:
         )
         self.message_label.pack(pady=(0, 40))
 
-        if self.on_back:
-            CTkButton(
-                self.frame,
-                text="Retour",
-                font=("Segoe UI", 18),
-                command=self.on_back,
-            ).pack()
+
+    def get_frame(self):
+        return self.frame
+
 
     def set_message(self, message: str):
         self.message_label.configure(text=message)
-
-    def show(self):
-        self.frame.pack(side="top", fill="both", expand=True)
-
-    def hide(self):
-        self.frame.pack_forget()
